@@ -2,6 +2,11 @@
 
 *A local experiment on Prysm, December 2026. A model, not a devnet result.*
 
+**TL;DR.** In this model the best setup is erasure coding with 4 requests per peer instead of 1: small nodes get
+an aggregate 72% faster and their uplinks drop 96% fewer packets, where the announce cap alone gives 6% to 15%.
+Still to check: that this holds when not every node is linked to every other (a run with 8 peers per node is
+under way), and then on a real devnet with other clients.
+
 **Setup.** 20 nodes on one machine, shaped like the PQ devnets: supernodes, large and small nodes, ten regions,
 the same traffic shaper, 16 committees per slot. With WOOF announce and pull as EIP-8529 has it today, a small
 node needs 2.9 s to hold a verified aggregate and a supernode 0.9 s, and the uplink of a small node drops 2,400
